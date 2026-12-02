@@ -311,6 +311,64 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+            val editButton = Button(this).apply {
+                text = "Edit Issue"
+
+                setOnClickListener {
+                    val dialogLayout = LinearLayout(this@MainActivity).apply {
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(40, 20, 40, 10)
+                    }
+
+                    val titleInput = EditText(this@MainActivity).apply {
+                        setText(issue.title)
+                        hint = "Issue Title"
+                    }
+
+                    val descriptionInput = EditText(this@MainActivity).apply {
+                        setText(issue.description)
+                        hint = "Issue Description"
+                        minLines = 3
+                    }
+
+                    dialogLayout.addView(titleInput)
+                    dialogLayout.addView(descriptionInput)
+
+                    androidx.appcompat.app.AlertDialog.Builder(this@MainActivity)
+                        .setTitle("Edit Issue")
+                        .setView(dialogLayout)
+                        .setPositiveButton("Save") { _, _ ->
+                            val updatedTitle = titleInput.text.toString().trim()
+                            val updatedDescription =
+                                descriptionInput.text.toString().trim()
+
+                            if (updatedTitle.isNotEmpty() &&
+                                updatedDescription.isNotEmpty()
+                            ) {
+                                issueViewModel.updateIssue(
+                                    issue.copy(
+                                        title = updatedTitle,
+                                        description = updatedDescription
+                                    )
+                                )
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "Issue updated successfully",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "Title and description cannot be empty",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                        .setNegativeButton("Cancel", null)
+                        .show()
+                }
+            }
+
             val deleteButton = Button(this).apply {
                 text = "Delete Issue"
                 setOnClickListener {
@@ -325,8 +383,10 @@ class MainActivity : AppCompatActivity() {
             }
 
             issueCard.addView(issueDetails)
+            issueCard.addView(editButton)
             issueCard.addView(resolveButton)
             issueCard.addView(deleteButton)
+
 
             val layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
