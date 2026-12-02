@@ -323,6 +323,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+
             val editButton = Button(this).apply {
                 text = "Edit Issue"
 
@@ -343,8 +344,38 @@ class MainActivity : AppCompatActivity() {
                         minLines = 3
                     }
 
+                    val priorityLabel = TextView(this@MainActivity).apply {
+                        text = "Priority"
+                    }
+
+                    val priorityInput = Spinner(this@MainActivity).apply {
+                        adapter = spPriority.adapter
+                        setSelection(
+                            (0 until count).firstOrNull {
+                                getItemAtPosition(it).toString() == issue.priority
+                            } ?: 1
+                        )
+                    }
+
+                    val statusLabel = TextView(this@MainActivity).apply {
+                        text = "Status"
+                    }
+
+                    val statusInput = Spinner(this@MainActivity).apply {
+                        adapter = spStatus.adapter
+                        setSelection(
+                            (0 until count).firstOrNull {
+                                getItemAtPosition(it).toString() == issue.status
+                            } ?: 0
+                        )
+                    }
+
                     dialogLayout.addView(titleInput)
                     dialogLayout.addView(descriptionInput)
+                    dialogLayout.addView(priorityLabel)
+                    dialogLayout.addView(priorityInput)
+                    dialogLayout.addView(statusLabel)
+                    dialogLayout.addView(statusInput)
 
                     androidx.appcompat.app.AlertDialog.Builder(this@MainActivity)
                         .setTitle("Edit Issue")
@@ -360,9 +391,12 @@ class MainActivity : AppCompatActivity() {
                                 issueViewModel.updateIssue(
                                     issue.copy(
                                         title = updatedTitle,
-                                        description = updatedDescription
+                                        description = updatedDescription,
+                                        priority = priorityInput.selectedItem.toString(),
+                                        status = statusInput.selectedItem.toString()
                                     )
                                 )
+
                                 Toast.makeText(
                                     this@MainActivity,
                                     "Issue updated successfully",
@@ -380,6 +414,7 @@ class MainActivity : AppCompatActivity() {
                         .show()
                 }
             }
+
 
             val deleteButton = Button(this).apply {
                 text = "Delete Issue"
