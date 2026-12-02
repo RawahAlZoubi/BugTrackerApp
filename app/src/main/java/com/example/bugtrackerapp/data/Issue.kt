@@ -1,0 +1,28 @@
+
+package com.example.bugtrackerapp.data
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "issues")
+data class Issue(
+
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+
+    val remoteId: Int? = null,
+
+    val title: String,
+
+    val description: String,
+
+    val priority: String,
+
+    val status: String = "Open",
+
+    val creationDate: Long = System.currentTimeMillis(),
+
+    val isSynced: Boolean = false,
+
+    val isDeleted: Boolean = false
+)
