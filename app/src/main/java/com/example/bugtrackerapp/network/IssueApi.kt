@@ -13,13 +13,13 @@ interface IssueApi {
 
     // Get all issues from the server
     @GET("issues")
-    suspend fun getIssues(): List<IssueDto>
+    suspend fun getIssues(): IssueListResponse
 
     // Create a new issue
     @POST("issues")
     suspend fun createIssue(
         @Body issue: IssueDto
-    ): IssueDto
+    ): IssueResponse
 
     // Update an existing issue
     @PUT("issues/{id}")

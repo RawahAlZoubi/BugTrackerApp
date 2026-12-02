@@ -2,6 +2,7 @@
 package com.example.bugtrackerapp.worker
 
 import android.content.Context
+import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import androidx.work.ListenableWorker
@@ -15,9 +16,7 @@ class SyncWorker(
 ) : CoroutineWorker(context, workerParams) {
 
     override suspend fun doWork(): ListenableWorker.Result {
-
         return try {
-
             val database =
                 DatabaseProvider.getDatabase(applicationContext)
 
@@ -28,10 +27,11 @@ class SyncWorker(
 
             repository.syncIssues()
 
+            Log.d("SyncWorker", "Synchronization successful")
             ListenableWorker.Result.success()
 
         } catch (e: Exception) {
-
+            Log.e("SyncWorker", "Synchronization failed", e)
             ListenableWorker.Result.retry()
         }
     }

@@ -48,10 +48,14 @@ class IssueViewModel(
         savedStateHandle["status"] = value
     }
 
-    // Add a new issue
-    fun addIssue(issue: Issue) {
+    // Add a new issue and schedule immediate synchronization
+    fun addIssue(
+        issue: Issue,
+        onSaved: () -> Unit
+    ) {
         viewModelScope.launch {
             repository.insertIssue(issue)
+            onSaved()
         }
     }
 

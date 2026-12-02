@@ -253,8 +253,9 @@ class MainActivity : AppCompatActivity() {
             status = spStatus.selectedItem.toString()
         )
 
-        issueViewModel.addIssue(newIssue)
-
+        issueViewModel.addIssue(newIssue) {
+            SyncScheduler.scheduleImmediateSync(this@MainActivity)
+        }
         issueViewModel.updateTitle("")
         issueViewModel.updateDescription("")
         issueViewModel.updatePriority("Medium")

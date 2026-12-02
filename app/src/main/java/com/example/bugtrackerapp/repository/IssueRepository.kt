@@ -76,6 +76,39 @@ class IssueRepository(
                                 "Delete synchronization failed"
                             )
                         }
+
+                        // Fetch issues from the remote server
+                        val remoteIssues = issueApi.getIssues().data
+
+                        for (dto in remoteIssues) {
+                            val remoteId = dto.id ?: continue
+
+                            val localIssue = issueDao.getIssueByRemoteId(remoteId)
+
+                            if (localIssue == null) {
+                                issueDao.insertRemoteIssue(
+                                    Issue(
+                                        remoteId = remoteId,
+                                        title = dto.title,
+                                        description = dto.description,
+                                        priority = dto.priority,
+                                        status = dto.status,
+                                        isSynced = true
+                                    )
+                                )
+                            } else if (localIssue.isSynced) {
+                                issueDao.updateIssue(
+                                    localIssue.copy(
+                                        title = dto.title,
+                                        description = dto.description,
+                                        priority = dto.priority,
+                                        status = dto.status,
+                                        isSynced = true
+                                    )
+                                )
+                            }
+                        }
+
                     }
 
                     issueDao.deleteIssueById(issue.id)
@@ -88,7 +121,7 @@ class IssueRepository(
                     val createdIssue =
                         issueApi.createIssue(issue.toDto())
 
-                    val remoteId = createdIssue.id
+                    val remoteId = createdIssue.data.id
                         ?: throw Exception(
                             "Server did not return an issue ID"
                         )

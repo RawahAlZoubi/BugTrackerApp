@@ -45,4 +45,14 @@ interface IssueDao {
     // Remove a synchronized deleted issue
     @Query("DELETE FROM issues WHERE id = :issueId")
     suspend fun deleteIssueById(issueId: Int)
+
+
+    // Find a local issue using its server ID
+    @Query("SELECT * FROM issues WHERE remoteId = :remoteId LIMIT 1")
+    suspend fun getIssueByRemoteId(remoteId: Int): Issue?
+
+    // Insert or replace an issue received from the server
+    @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
+    suspend fun insertRemoteIssue(issue: Issue)
+
 }
