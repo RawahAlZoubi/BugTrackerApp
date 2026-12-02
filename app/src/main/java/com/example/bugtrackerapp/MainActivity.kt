@@ -223,14 +223,26 @@ class MainActivity : AppCompatActivity() {
         val description = etDescription.text.toString().trim()
 
         if (title.isEmpty()) {
-            etTitle.error = "Please enter an issue title"
+            etTitle.error = "Issue title is required"
             etTitle.requestFocus()
+
+            Toast.makeText(
+                this,
+                "Please enter an issue title before submitting.",
+                Toast.LENGTH_LONG
+            ).show()
             return
         }
 
         if (description.isEmpty()) {
-            etDescription.error = "Please enter a description"
+            etDescription.error = "Issue description is required"
             etDescription.requestFocus()
+
+            Toast.makeText(
+                this,
+                "Please describe the issue before submitting.",
+                Toast.LENGTH_LONG
+            ).show()
             return
         }
 
